@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://6671d84006yg"]
+
+[ext_resource type="Script" uid="uid://bftoinls8teb7" path="res://scene/world_view.gd" id="1_45fvd"]
+[ext_resource type="Texture2D" uid="uid://dgrj6hwk03rsk" path="res://img/planet2.png" id="1_ts6la"]
+[ext_resource type="Texture2D" uid="uid://csqxta8gympim" path="res://img/planet.png" id="2_ytlay"]
+[ext_resource type="AudioStream" uid="uid://nuhwmg4pfxuh" path="res://sfx/250738__univ_lyon3__colin_nina_2014_2015_mad-elevator.ogg" id="4_tbs6i"]
+[ext_resource type="AudioStream" uid="uid://b8xrpcc2fiobv" path="res://sfx/17646__rupert1073__earth.ogg" id="5_vupoy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ug282"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("1_ts6la")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ytlay")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.4699999999999998
+}]
+
+[sub_resource type="Animation" id="Animation_45fvd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.283185307179586]
+}
+
+[sub_resource type="Animation" id="Animation_tbs6i"]
+resource_name = "bedtime"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.1415927]
+}
+
+[sub_resource type="Animation" id="Animation_vupoy"]
+resource_name = "calltime"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.1415927, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qm4hn"]
+resource_name = "spinning"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-6.283185307179586, 1.7453292519943295, 3.141592653589793]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qm4hn"]
+_data = {
+&"RESET": SubResource("Animation_45fvd"),
+&"bedtime": SubResource("Animation_tbs6i"),
+&"calltime": SubResource("Animation_vupoy"),
+&"spinning": SubResource("Animation_qm4hn")
+}
+
+[node name="WorldView" type="Node2D" unique_id=195611036]
+script = ExtResource("1_45fvd")
+
+[node name="world" type="AnimatedSprite2D" parent="." unique_id=1091199089]
+texture_filter = 1
+position = Vector2(200, 150)
+rotation = -6.2831855
+sprite_frames = SubResource("SpriteFrames_ug282")
+autoplay = "default"
+frame_progress = 0.83094716
+
+[node name="animation" type="AnimationPlayer" parent="." unique_id=703973963]
+libraries/ = SubResource("AnimationLibrary_qm4hn")
+
+[node name="start" type="AudioStreamPlayer" parent="." unique_id=2030221093]
+stream = ExtResource("4_tbs6i")
+autoplay = true
+
+[node name="atmosphere" type="AudioStreamPlayer" parent="." unique_id=712777581]
+stream = ExtResource("5_vupoy")
+
+[node name="black" type="ColorRect" parent="." unique_id=74910433]
+visible = false
+offset_left = -35.0
+offset_top = -12.0
+offset_right = 432.0
+offset_bottom = 325.0
+color = Color(0.021381093, 4.1054027e-06, 0.029775072, 1)

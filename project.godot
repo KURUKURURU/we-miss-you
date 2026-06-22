@@ -11,8 +11,21 @@ config_version=5
 [application]
 
 config/name="We Miss You"
+run/main_scene="uid://6671d84006yg"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=400
+window/size/viewport_height=300
+window/stretch/mode="viewport"
+mouse_cursor/custom_image="uid://ym0iwb2tbicg"
+mouse_cursor/custom_image_hotspot=Vector2(60, 60)
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [physics]
 
@@ -22,3 +35,4 @@ config/icon="res://icon.svg"
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.003971642, 0.0015739838, 0.06207294, 1)

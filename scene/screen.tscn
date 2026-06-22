@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://ddbmlib44s15j"]
+
+[ext_resource type="Texture2D" uid="uid://dbvilpen16ob8" path="res://img/screenback.png" id="1_ccrqg"]
+[ext_resource type="Script" uid="uid://dv6v7thoovbk3" path="res://scene/screen.gd" id="1_jrehr"]
+[ext_resource type="Texture2D" uid="uid://dxl41hkp6slxm" path="res://img/BASELINE.png" id="2_jrehr"]
+[ext_resource type="Texture2D" uid="uid://brfrm706ewwjs" path="res://img/screenfront.png" id="3_winib"]
+[ext_resource type="Texture2D" uid="uid://bd05sn24dmone" path="res://img/ticon.png" id="4_5a82m"]
+[ext_resource type="Texture2D" uid="uid://dgfncupfq2byq" path="res://img/cicon.png" id="5_waugp"]
+[ext_resource type="Texture2D" uid="uid://cbivfc67ab1i2" path="res://img/squareicon.png" id="6_8jxbw"]
+[ext_resource type="Texture2D" uid="uid://bfmipk1l1pww8" path="res://img/progress.png" id="8_waugp"]
+
+[sub_resource type="Animation" id="Animation_8jxbw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [100.0]
+}
+
+[sub_resource type="Animation" id="Animation_lqw2h"]
+resource_name = "grow"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 100.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_86veq"]
+_data = {
+&"RESET": SubResource("Animation_8jxbw"),
+&"grow": SubResource("Animation_lqw2h")
+}
+
+[node name="screen" type="Node2D" unique_id=1271265307]
+texture_filter = 1
+script = ExtResource("1_jrehr")
+
+[node name="screen" type="TextureRect" parent="." unique_id=832800437]
+texture_filter = 1
+clip_contents = true
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_ccrqg")
+
+[node name="screen2" type="TextureRect" parent="." unique_id=1851663176]
+texture_filter = 1
+clip_contents = true
+offset_left = 1.0000002
+offset_top = 3.0000005
+offset_right = 98.0
+offset_bottom = 83.0
+scale = Vector2(0.9392997, 0.9392997)
+texture = ExtResource("1_ccrqg")
+
+[node name="Parallax2D" type="Parallax2D" parent="screen2" unique_id=496873873]
+texture_filter = 1
+scale = Vector2(1.0000001, 1.0000001)
+scroll_offset = Vector2(-1, -1)
+repeat_size = Vector2(143.81, 0)
+autoscroll = Vector2(20, 0)
+
+[node name="baseline" type="TextureRect" parent="screen2/Parallax2D" unique_id=1958652776]
+texture_filter = 1
+offset_left = -1.0
+offset_top = -21.0
+offset_right = 94.0
+offset_bottom = 59.0
+scale = Vector2(1.552525, 1.552525)
+texture = ExtResource("2_jrehr")
+
+[node name="triangle" type="TextureRect" parent="screen2" unique_id=156494644]
+layout_mode = 0
+offset_left = -1.0646232
+offset_top = -3.1938696
+offset_right = 93.93538
+offset_bottom = 76.80613
+scale = Vector2(1.043155, 1.043155)
+texture = ExtResource("4_5a82m")
+
+[node name="circle" type="TextureRect" parent="screen2" unique_id=1916126199]
+layout_mode = 0
+offset_left = -1.0646232
+offset_top = -3.1938696
+offset_right = 38.935375
+offset_bottom = 36.80613
+scale = Vector2(1.043155, 1.043155)
+texture = ExtResource("5_waugp")
+
+[node name="square" type="TextureRect" parent="screen2" unique_id=715529113]
+layout_mode = 0
+offset_left = -1.0646232
+offset_top = -3.1938696
+offset_right = 38.935375
+offset_bottom = 36.80613
+scale = Vector2(1.043155, 1.043155)
+texture = ExtResource("6_8jxbw")
+
+[node name="front" type="TextureRect" parent="." unique_id=1154735727]
+texture_filter = 1
+offset_right = 97.0
+offset_bottom = 80.0
+texture = ExtResource("3_winib")
+
+[node name="progress" type="TextureProgressBar" parent="." unique_id=801043372]
+offset_left = 2.0
+offset_top = -2.0
+offset_right = 97.0
+offset_bottom = 78.0
+scale = Vector2(0.92963225, 1.0048665)
+value = 100.0
+texture_progress = ExtResource("8_waugp")
+
+[node name="animation" type="AnimationPlayer" parent="progress" unique_id=1086911866]
+libraries/ = SubResource("AnimationLibrary_86veq")

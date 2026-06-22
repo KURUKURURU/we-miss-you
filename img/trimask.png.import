@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://lmtrp3dmrno5"
+path="res://.godot/imported/trimask.png-9eb7f97f87746e4242b3e0aa69d93fed.res"
+
+[deps]
+
+source_file="res://img/trimask.png"
+dest_files=["res://.godot/imported/trimask.png-9eb7f97f87746e4242b3e0aa69d93fed.res"]
+
+[params]
+
+create_from=1
+threshold=0.5

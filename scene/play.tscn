@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bmnnf3pry1alk"]
+
+[ext_resource type="Script" uid="uid://do1dedauw3oxw" path="res://scene/play.gd" id="1_0oqkk"]
+[ext_resource type="Texture2D" uid="uid://d37aaumgygiuq" path="res://img/tinbox.png" id="1_vw6ye"]
+[ext_resource type="Texture2D" uid="uid://b21u6rhe5su31" path="res://img/circle1.png" id="2_8utoj"]
+[ext_resource type="Texture2D" uid="uid://dtojlxjrsv7xl" path="res://img/circle2.png" id="3_0u7nf"]
+[ext_resource type="BitMap" uid="uid://di3li6n8ejqaq" path="res://img/circlemask.png" id="4_k3qh1"]
+[ext_resource type="Texture2D" uid="uid://bb07nqwv8igi8" path="res://img/tri1.png" id="5_hbhmk"]
+[ext_resource type="Texture2D" uid="uid://dx6fveh3a4ghu" path="res://img/tri2.png" id="6_avl1x"]
+[ext_resource type="BitMap" uid="uid://lmtrp3dmrno5" path="res://img/trimask.png" id="7_fptpc"]
+[ext_resource type="Texture2D" uid="uid://b5mdikjhuevyd" path="res://img/square1.png" id="8_fptpc"]
+[ext_resource type="Texture2D" uid="uid://cn8egybsu7t4m" path="res://img/square2.png" id="9_7tt85"]
+[ext_resource type="BitMap" uid="uid://br0lut304yqvi" path="res://img/squaremask.png" id="10_v2fcg"]
+[ext_resource type="BitMap" uid="uid://c0uv0h4irrcfv" path="res://img/phonemask.png" id="13_0oqkk"]
+[ext_resource type="Texture2D" uid="uid://dv01najg3u81f" path="res://img/phoneee.png" id="13_xpuft"]
+[ext_resource type="PackedScene" uid="uid://ddbmlib44s15j" path="res://scene/screen.tscn" id="14_0oqkk"]
+[ext_resource type="AudioStream" uid="uid://b01wl6lyqwkj8" path="res://sfx/music.wav" id="14_oy1xb"]
+[ext_resource type="AudioStream" uid="uid://pgrro8x4yobx" path="res://sfx/button.wav" id="14_v2fcg"]
+[ext_resource type="Texture2D" uid="uid://chdokta7t4eld" path="res://img/phoinetest.png" id="15_oy1xb"]
+[ext_resource type="AudioStream" uid="uid://cl585fewc2iwg" path="res://sfx/pickup.wav" id="17_5cp71"]
+[ext_resource type="AudioStream" uid="uid://gc3pthbon3ix" path="res://sfx/bing.wav" id="18_5b4p2"]
+[ext_resource type="AudioStream" uid="uid://ch6gvbgb8vlfn" path="res://sfx/interference.wav" id="19_mf64f"]
+
+[node name="Play" type="Node2D" unique_id=224649160]
+script = ExtResource("1_0oqkk")
+
+[node name="tinbox" type="TextureRect" parent="." unique_id=1236092548]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_vw6ye")
+
+[node name="circle" type="TextureButton" parent="." unique_id=163283442]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_8utoj")
+texture_pressed = ExtResource("3_0u7nf")
+texture_click_mask = ExtResource("4_k3qh1")
+
+[node name="triangle" type="TextureButton" parent="." unique_id=46349005]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_hbhmk")
+texture_pressed = ExtResource("6_avl1x")
+texture_click_mask = ExtResource("7_fptpc")
+
+[node name="square" type="TextureButton" parent="." unique_id=16519800]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("8_fptpc")
+texture_pressed = ExtResource("9_7tt85")
+texture_click_mask = ExtResource("10_v2fcg")
+
+[node name="phone" type="TextureButton" parent="." unique_id=292329327]
+texture_filter = 1
+offset_right = 400.0
+offset_bottom = 300.0
+toggle_mode = true
+texture_normal = ExtResource("15_oy1xb")
+texture_pressed = ExtResource("13_xpuft")
+texture_click_mask = ExtResource("13_0oqkk")
+
+[node name="screen" parent="." unique_id=1271265307 instance=ExtResource("14_0oqkk")]
+position = Vector2(201, 56)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1818661809]
+stream = ExtResource("14_oy1xb")
+autoplay = true
+
+[node name="button" type="AudioStreamPlayer" parent="." unique_id=1783122813]
+stream = ExtResource("14_v2fcg")
+pitch_scale = 1.97
+
+[node name="pickup" type="AudioStreamPlayer" parent="." unique_id=1897829307]
+stream = ExtResource("17_5cp71")
+pitch_scale = 1.97
+
+[node name="bing" type="AudioStreamPlayer" parent="." unique_id=1854978264]
+stream = ExtResource("18_5b4p2")
+pitch_scale = 1.97
+
+[node name="interference" type="AudioStreamPlayer" parent="." unique_id=816282700]
+stream = ExtResource("19_mf64f")
+pitch_scale = 1.97
+
+[connection signal="pressed" from="circle" to="." method="_on_circle_pressed"]
+[connection signal="pressed" from="circle" to="." method="pressed_button"]
+[connection signal="pressed" from="circle" to="screen" method="_on_circle_pressed"]
+[connection signal="pressed" from="triangle" to="." method="_on_triangle_pressed"]
+[connection signal="pressed" from="triangle" to="." method="pressed_button"]
+[connection signal="pressed" from="triangle" to="screen" method="_on_triangle_pressed"]
+[connection signal="pressed" from="square" to="." method="_on_square_pressed"]
+[connection signal="pressed" from="square" to="." method="pressed_button"]
+[connection signal="pressed" from="square" to="screen" method="_on_square_pressed"]
