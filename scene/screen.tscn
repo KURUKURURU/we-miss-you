@@ -21,7 +21,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [100.0]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_lqw2h"]
@@ -85,6 +85,7 @@ scale = Vector2(1.552525, 1.552525)
 texture = ExtResource("2_jrehr")
 
 [node name="triangle" type="TextureRect" parent="screen2" unique_id=156494644]
+visible = false
 layout_mode = 0
 offset_left = -1.0646232
 offset_top = -3.1938696
@@ -94,6 +95,7 @@ scale = Vector2(1.043155, 1.043155)
 texture = ExtResource("4_5a82m")
 
 [node name="circle" type="TextureRect" parent="screen2" unique_id=1916126199]
+visible = false
 layout_mode = 0
 offset_left = -1.0646232
 offset_top = -3.1938696
@@ -103,6 +105,7 @@ scale = Vector2(1.043155, 1.043155)
 texture = ExtResource("5_waugp")
 
 [node name="square" type="TextureRect" parent="screen2" unique_id=715529113]
+visible = false
 layout_mode = 0
 offset_left = -1.0646232
 offset_top = -3.1938696
@@ -116,7 +119,6 @@ layout_mode = 0
 offset_right = 103.06878
 offset_bottom = 85.81683
 scale = Vector2(1.0003482, 1.0048665)
-value = 100.0
 texture_progress = ExtResource("8_waugp")
 
 [node name="animation" type="AnimationPlayer" parent="screen2/progress" unique_id=1086911866]

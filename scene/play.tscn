@@ -17,9 +17,11 @@
 [ext_resource type="AudioStream" uid="uid://b01wl6lyqwkj8" path="res://sfx/music.wav" id="14_oy1xb"]
 [ext_resource type="AudioStream" uid="uid://pgrro8x4yobx" path="res://sfx/button.wav" id="14_v2fcg"]
 [ext_resource type="Texture2D" uid="uid://chdokta7t4eld" path="res://img/phoinetest.png" id="15_oy1xb"]
+[ext_resource type="PackedScene" uid="uid://b3b862uve5utc" path="res://scene/textbox.tscn" id="16_5b4p2"]
 [ext_resource type="AudioStream" uid="uid://cl585fewc2iwg" path="res://sfx/pickup.wav" id="17_5cp71"]
 [ext_resource type="AudioStream" uid="uid://gc3pthbon3ix" path="res://sfx/bing.wav" id="18_5b4p2"]
 [ext_resource type="AudioStream" uid="uid://ch6gvbgb8vlfn" path="res://sfx/interference.wav" id="19_mf64f"]
+[ext_resource type="AudioStream" uid="uid://dp1buve31ru1c" path="res://sfx/dial.mp3" id="20_mf64f"]
 
 [node name="Play" type="Node2D" unique_id=224649160]
 script = ExtResource("1_0oqkk")
@@ -61,10 +63,14 @@ offset_bottom = 300.0
 toggle_mode = true
 texture_normal = ExtResource("15_oy1xb")
 texture_pressed = ExtResource("13_xpuft")
+texture_disabled = ExtResource("13_xpuft")
 texture_click_mask = ExtResource("13_0oqkk")
 
 [node name="screen" parent="." unique_id=1271265307 instance=ExtResource("14_0oqkk")]
 position = Vector2(201, 56)
+
+[node name="textbox" parent="." unique_id=507901786 instance=ExtResource("16_5b4p2")]
+position = Vector2(-1, 2)
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1818661809]
 stream = ExtResource("14_oy1xb")
@@ -76,15 +82,16 @@ pitch_scale = 1.97
 
 [node name="pickup" type="AudioStreamPlayer" parent="." unique_id=1897829307]
 stream = ExtResource("17_5cp71")
-pitch_scale = 1.97
+
+[node name="dial" type="AudioStreamPlayer" parent="." unique_id=809081284]
+stream = ExtResource("20_mf64f")
 
 [node name="bing" type="AudioStreamPlayer" parent="." unique_id=1854978264]
 stream = ExtResource("18_5b4p2")
-pitch_scale = 1.97
 
 [node name="interference" type="AudioStreamPlayer" parent="." unique_id=816282700]
 stream = ExtResource("19_mf64f")
-pitch_scale = 1.97
+volume_db = 6.276
 
 [connection signal="pressed" from="circle" to="." method="_on_circle_pressed"]
 [connection signal="pressed" from="circle" to="." method="pressed_button"]
@@ -95,3 +102,4 @@ pitch_scale = 1.97
 [connection signal="pressed" from="square" to="." method="_on_square_pressed"]
 [connection signal="pressed" from="square" to="." method="pressed_button"]
 [connection signal="pressed" from="square" to="screen" method="_on_square_pressed"]
+[connection signal="toggled" from="phone" to="screen" method="_on_phone_toggled"]

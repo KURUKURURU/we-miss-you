@@ -5,6 +5,11 @@ extends Node2D
 @onready var baseline: TextureRect = $screen2/Parallax2D/baseline
 @onready var animation: AnimationPlayer = $screen2/progress/animation
 @onready var progress: TextureProgressBar = $screen2/progress
+@onready var pickup: AudioStreamPlayer = $"../pickup"
+@onready var interference: AudioStreamPlayer = $"../interference"
+@onready var textbox: Node2D = $"../textbox"
+@onready var phone: TextureButton = $"../phone"
+@onready var dial: AudioStreamPlayer = $"../dial"
 
 var great = Color(3.019, 3.019, 3.019)
 var meh = Color.from_string("edd6b1", Color.WHITE) 
@@ -22,9 +27,14 @@ signal triangle_pressed
 signal square_pressed
 signal circle_pressed
 signal _hide
+signal _pickup
 
 func _process(delta: float) -> void:
 	
+	if textbox.talking:
+		phone.disabled = true
+	else:
+		phone.disabled = false
 	
 	match lives:
 		1:
@@ -34,21 +44,43 @@ func _process(delta: float) -> void:
 		3:
 			baseline.self_modulate = great
 	
-	
 	finish_progress = progress.value >= 100
 
 
 func _ready() -> void:
+	await _pickup
 	await game_1()
 	
-
+	await dial.finished
+	await wait(1.0)
+	await textbox.talk("Hi.")
+	await textbox.talk("Just wanted to reach out. Didn't think you'd pick up.")
+	await textbox.talk("I know how you are and everything, and that's me trying not to be rude.")
+	await textbox.talk("I know you can hear me. You have to say something, being alone won't fix what's wrong with your life.")
+	await textbox.talk("Since middle school you've been like this. Victimizing yourself and acting like everyone did this to you.")
+	await textbox.talk("You can very easily walk away from this mess.")
+	await textbox.talk("Just leave")
+	
+	phone.button_pressed = false
+	
 func game_1():
+	interference.play()
+	textbox.talking = true
+	await _turn()
+	await _turn()
+	await _turn()
 	await _turn()
 	
 	if take_life:
 		lives -= 1
 		take_life = false
-	
+		await game_1()
+	else:
+		interference.stop()
+		await wait(1.0)
+		dial.play()
+		
+	print(lives)
 
 func _turn():
 	
@@ -67,10 +99,8 @@ func _turn():
 		take_life = true
 
 	_hide.emit()
+	animation.stop()
 	
-	triangle.hide()
-	square.hide()
-	circle.hide()
 	
 
 
@@ -91,7 +121,9 @@ func _show(the_shape):
 		
 	
 	await _hide
-	
+	triangle.hide()
+	square.hide()
+	circle.hide()
 
 
 func _on_circle_pressed() -> void:
@@ -111,3 +143,12 @@ func _on_square_pressed() -> void:
 		print_debug()
 		answered = true
 	emit_signal("square_pressed")
+
+
+func _on_phone_toggled(toggled_on: bool) -> void:
+	pickup.play()
+	#await pickup.finished
+	_pickup.emit()
+	
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout

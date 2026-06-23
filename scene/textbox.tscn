@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://b3b862uve5utc"]
+
+[ext_resource type="Script" uid="uid://b4egyc7njfi2a" path="res://scene/textbox.gd" id="1_gtaqj"]
+[ext_resource type="Texture2D" uid="uid://vhbjt3hxuda3" path="res://img/9pact.png" id="1_m1w5b"]
+[ext_resource type="FontFile" uid="uid://352lg4icjyi4" path="res://font/Public_Pixel_Font_1_24/PublicPixel.otf" id="2_47n42"]
+[ext_resource type="Texture2D" uid="uid://d0thowd2qeftk" path="res://img/arrow.png" id="4_h73uh"]
+[ext_resource type="AudioStream" uid="uid://gc3pthbon3ix" path="res://sfx/bing.wav" id="5_h73uh"]
+
+[sub_resource type="Animation" id="Animation_kuvky"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843)]
+}
+
+[sub_resource type="Animation" id="Animation_y0ch4"]
+resource_name = "type"
+length = 1.3333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.90588236)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sboj3"]
+_data = {
+&"RESET": SubResource("Animation_kuvky"),
+&"type": SubResource("Animation_y0ch4")
+}
+
+[sub_resource type="Animation" id="Animation_25272"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(392, 282)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(163.23651, 170.82849)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.11814756, 0.1641832)]
+}
+
+[sub_resource type="Animation" id="Animation_76v5y"]
+resource_name = "baf"
+length = 0.43333334
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(392, 282), Vector2(384, 273)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:size")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(163.23651, 170.82849)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.11814756, 0.1641832), Vector2(0.10801476, 0.13900588)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ft5wq"]
+_data = {
+&"RESET": SubResource("Animation_25272"),
+&"baf": SubResource("Animation_76v5y")
+}
+
+[node name="textbox" type="Node2D" unique_id=507901786]
+modulate = Color(1, 1, 1, 0.19607843)
+script = ExtResource("1_gtaqj")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=988136988]
+texture_filter = 1
+offset_left = 127.0
+offset_top = 197.0
+offset_right = 317.3719
+offset_bottom = 265.24652
+scale = Vector2(1.3920124, 1.3920124)
+texture = ExtResource("1_m1w5b")
+patch_margin_left = 33
+patch_margin_top = 33
+patch_margin_right = 33
+patch_margin_bottom = 33
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=788891648]
+offset_left = 137.0
+offset_top = 191.0
+offset_right = 385.0
+offset_bottom = 291.0
+theme_override_fonts/normal_font = ExtResource("2_47n42")
+theme_override_font_sizes/normal_font_size = 11
+text = "Hatsune Miku is a star that must be fully appreciated."
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="animation" type="AnimationPlayer" parent="." unique_id=987124533]
+libraries/ = SubResource("AnimationLibrary_sboj3")
+
+[node name="arrow" type="TextureRect" parent="." unique_id=284065976]
+visible = false
+texture_filter = 1
+offset_left = 392.0
+offset_top = 282.0
+offset_right = 555.2365
+offset_bottom = 452.8285
+rotation = -3.761464
+scale = Vector2(0.11814756, 0.1641832)
+texture = ExtResource("4_h73uh")
+stretch_mode = 3
+
+[node name="loop" type="AnimationPlayer" parent="arrow" unique_id=1254125786]
+libraries/ = SubResource("AnimationLibrary_ft5wq")
+autoplay = &"baf"
+
+[node name="ping" type="AudioStreamPlayer2D" parent="." unique_id=1564221420]
+position = Vector2(352, 264)
+stream = ExtResource("5_h73uh")
+pitch_scale = 2.16

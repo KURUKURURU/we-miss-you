@@ -6,21 +6,22 @@ extends Node2D
 @onready var black: ColorRect = $black
 
 func _ready() -> void:
-	start.play()
-	black.show()
-	
-	
-	await wait(4.0)
-	
-	start.stop()
-	atmosphere.play()
+	if !Global.start_animation:
+		start.play()
+		black.show()
+		
+		
+		await wait(4.0)
+		
+		start.stop()
+		atmosphere.play()
 
-	
-	animation.play("spinning")
-	await wait(1.0)
-	black.hide()
-	await animation.animation_finished
-	get_tree().change_scene_to_file("res://scene/play.tscn")
+		
+		animation.play("spinning")
+		await wait(1.0)
+		black.hide()
+		await animation.animation_finished
+		get_tree().change_scene_to_file("res://scene/play.tscn")
 	
 	
 func wait(seconds: float) -> void:
