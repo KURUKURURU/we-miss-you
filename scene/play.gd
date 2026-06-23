@@ -3,7 +3,10 @@ extends Node2D
 @onready var music: AudioStreamPlayer = $music
 @onready var button: AudioStreamPlayer = $button
 
-
+#func _process(delta: float) -> void:
+	#match screen.lives:
+		#1:
+			#
 
 
 func pressed_button() -> void:

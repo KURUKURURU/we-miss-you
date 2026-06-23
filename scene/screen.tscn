@@ -75,6 +75,7 @@ repeat_size = Vector2(143.81, 0)
 autoscroll = Vector2(20, 0)
 
 [node name="baseline" type="TextureRect" parent="screen2/Parallax2D" unique_id=1958652776]
+self_modulate = Color(3.0190904, 3.0190904, 3.0190904, 1)
 texture_filter = 1
 offset_left = -1.0
 offset_top = -21.0
@@ -110,20 +111,19 @@ offset_bottom = 36.80613
 scale = Vector2(1.043155, 1.043155)
 texture = ExtResource("6_8jxbw")
 
+[node name="progress" type="TextureProgressBar" parent="screen2" unique_id=801043372]
+layout_mode = 0
+offset_right = 103.06878
+offset_bottom = 85.81683
+scale = Vector2(1.0003482, 1.0048665)
+value = 100.0
+texture_progress = ExtResource("8_waugp")
+
+[node name="animation" type="AnimationPlayer" parent="screen2/progress" unique_id=1086911866]
+libraries/ = SubResource("AnimationLibrary_86veq")
+
 [node name="front" type="TextureRect" parent="." unique_id=1154735727]
 texture_filter = 1
 offset_right = 97.0
 offset_bottom = 80.0
 texture = ExtResource("3_winib")
-
-[node name="progress" type="TextureProgressBar" parent="." unique_id=801043372]
-offset_left = 2.0
-offset_top = -2.0
-offset_right = 97.0
-offset_bottom = 78.0
-scale = Vector2(0.92963225, 1.0048665)
-value = 100.0
-texture_progress = ExtResource("8_waugp")
-
-[node name="animation" type="AnimationPlayer" parent="progress" unique_id=1086911866]
-libraries/ = SubResource("AnimationLibrary_86veq")
