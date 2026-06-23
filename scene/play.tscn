@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bmnnf3pry1alk"]
 
 [ext_resource type="Script" uid="uid://do1dedauw3oxw" path="res://scene/play.gd" id="1_0oqkk"]
-[ext_resource type="Texture2D" uid="uid://d37aaumgygiuq" path="res://img/tinbox.png" id="1_vw6ye"]
 [ext_resource type="Texture2D" uid="uid://b21u6rhe5su31" path="res://img/circle1.png" id="2_8utoj"]
+[ext_resource type="Texture2D" uid="uid://5m5arkiny77j" path="res://img/tinboxbg1.png" id="2_wjocg"]
 [ext_resource type="Texture2D" uid="uid://dtojlxjrsv7xl" path="res://img/circle2.png" id="3_0u7nf"]
+[ext_resource type="Texture2D" uid="uid://cswii4qwg81ia" path="res://img/tinboxbg2.png" id="3_f7i7t"]
 [ext_resource type="BitMap" uid="uid://di3li6n8ejqaq" path="res://img/circlemask.png" id="4_k3qh1"]
 [ext_resource type="Texture2D" uid="uid://bb07nqwv8igi8" path="res://img/tri1.png" id="5_hbhmk"]
 [ext_resource type="Texture2D" uid="uid://dx6fveh3a4ghu" path="res://img/tri2.png" id="6_avl1x"]
@@ -23,14 +24,29 @@
 [ext_resource type="AudioStream" uid="uid://ch6gvbgb8vlfn" path="res://sfx/interference.wav" id="19_mf64f"]
 [ext_resource type="AudioStream" uid="uid://dp1buve31ru1c" path="res://sfx/dial.mp3" id="20_mf64f"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_0se03"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wjocg")
+}, {
+"duration": 5.84,
+"texture": ExtResource("3_f7i7t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.1
+}]
+
 [node name="Play" type="Node2D" unique_id=224649160]
 script = ExtResource("1_0oqkk")
 
-[node name="tinbox" type="TextureRect" parent="." unique_id=1236092548]
+[node name="tinbox" type="AnimatedSprite2D" parent="." unique_id=901599050]
 texture_filter = 1
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("1_vw6ye")
+position = Vector2(0, -125)
+sprite_frames = SubResource("SpriteFrames_0se03")
+frame_progress = 0.07574033
+offset = Vector2(200, 150)
 
 [node name="circle" type="TextureButton" parent="." unique_id=163283442]
 texture_filter = 1

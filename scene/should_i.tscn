@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://brlsku0x0dfsh"]
+
+[ext_resource type="Script" uid="uid://duqmhwis73k24" path="res://scene/should_i.gd" id="1_7nubc"]
+[ext_resource type="Script" uid="uid://ctfk23u6rdknl" path="res://scene/v_box_container.gd" id="1_fipbx"]
+[ext_resource type="FontFile" uid="uid://qf55htt36us5" path="res://font/Public_Pixel_Font_1_24/PublicPixel.ttf" id="1_ko2ui"]
+[ext_resource type="AudioStream" uid="uid://gc3pthbon3ix" path="res://sfx/bing.wav" id="2_p6ees"]
+[ext_resource type="Texture2D" uid="uid://dgrj6hwk03rsk" path="res://img/planet2.png" id="5_cn02l"]
+[ext_resource type="Texture2D" uid="uid://csqxta8gympim" path="res://img/planet.png" id="6_ax87j"]
+[ext_resource type="AudioStream" uid="uid://b8xrpcc2fiobv" path="res://sfx/17646__rupert1073__earth.ogg" id="7_3h8nv"]
+[ext_resource type="FontFile" uid="uid://ctajk8hisyxrp" path="res://font/Public_Pixel_Font_1_24/PublicPixel.woff" id="8_cn02l"]
+[ext_resource type="PackedScene" uid="uid://bmnnf3pry1alk" path="res://scene/play.tscn" id="9_3h8nv"]
+[ext_resource type="Texture2D" uid="uid://vhbjt3hxuda3" path="res://img/9pact.png" id="10_ufopv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jbvas"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gujp0"]
+
+[sub_resource type="Theme" id="Theme_7nubc"]
+Button/colors/font_hover_color = Color(0.247, 0.247, 0.95, 1)
+Button/styles/hover = SubResource("StyleBoxEmpty_jbvas")
+Button/styles/normal = SubResource("StyleBoxEmpty_gujp0")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p6ees"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ko2ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ko2ui"]
+bg_color = Color(1.8162844, 1.4535023, 0.4558512, 0.11372549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6ees"]
+bg_color = Color(1.9739091, 1.9798337, 1.1737599e-05, 0.23529412)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fipbx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d64nm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ufopv"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": ExtResource("5_cn02l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ax87j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.47
+}]
+
+[sub_resource type="Animation" id="Animation_45fvd"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_tbs6i"]
+resource_name = "bedtime"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.8666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.1415927]
+}
+
+[sub_resource type="Animation" id="Animation_vupoy"]
+resource_name = "calltime"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.1415927, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qm4hn"]
+resource_name = "spinning"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-6.283185307179586, 1.7453292519943295, 3.141592653589793]
+}
+
+[sub_resource type="Animation" id="Animation_7n3fj"]
+resource_name = "spinning_2"
+length = 1.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.283185307179586, 6.283185307179586]
+}
+
+[sub_resource type="Animation" id="Animation_fsev6"]
+resource_name = "startspin"
+length = 1.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("world:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.283185307179586, -4.886921905584122]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_de3e4"]
+_data = {
+&"RESET": SubResource("Animation_45fvd"),
+&"bedtime": SubResource("Animation_tbs6i"),
+&"calltime": SubResource("Animation_vupoy"),
+&"spinning": SubResource("Animation_qm4hn"),
+&"spinning_2": SubResource("Animation_7n3fj"),
+&"startspin": SubResource("Animation_fsev6")
+}
+
+[node name="shouldI" type="Node2D" unique_id=1531726094]
+script = ExtResource("1_7nubc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1370284091]
+texture_filter = 1
+offset_left = 41.0
+offset_right = 365.0
+offset_bottom = 299.0
+theme_override_constants/separation = 26
+alignment = 1
+script = ExtResource("1_fipbx")
+
+[node name="float" type="Button" parent="VBoxContainer" unique_id=505239819]
+texture_filter = 1
+layout_mode = 2
+theme = SubResource("Theme_7nubc")
+theme_override_colors/font_hover_color = Color(0.99210316, 0.6522308, 0.66239846, 1)
+theme_override_fonts/font = ExtResource("1_ko2ui")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p6ees")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_ko2ui")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ko2ui")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_p6ees")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_p6ees")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_fipbx")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_d64nm")
+text = "float away
+"
+
+[node name="stay" type="Button" parent="VBoxContainer" unique_id=1136373562]
+texture_filter = 1
+layout_mode = 2
+theme = SubResource("Theme_7nubc")
+theme_override_colors/font_hover_color = Color(0.8914167, 0.95, 0.247, 1)
+theme_override_fonts/font = ExtResource("1_ko2ui")
+theme_override_font_sizes/font_size = 13
+text = "hide"
+
+[node name="dad" type="Button" parent="VBoxContainer" unique_id=527023184]
+texture_filter = 1
+layout_mode = 2
+theme = SubResource("Theme_7nubc")
+theme_override_fonts/font = ExtResource("1_ko2ui")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_ko2ui")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_p6ees")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_fipbx")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_d64nm")
+text = "dad"
+
+[node name="ping" type="AudioStreamPlayer2D" parent="VBoxContainer" unique_id=1303336453]
+position = Vector2(352, 264)
+stream = ExtResource("2_p6ees")
+pitch_scale = 2.16
+max_polyphony = 3
+
+[node name="world" type="AnimatedSprite2D" parent="." unique_id=95357059]
+visible = false
+texture_filter = 1
+position = Vector2(200, 150)
+rotation = -4.4172273
+sprite_frames = SubResource("SpriteFrames_ufopv")
+autoplay = "default"
+
+[node name="animation" type="AnimationPlayer" parent="." unique_id=2021417757]
+libraries/ = SubResource("AnimationLibrary_de3e4")
+
+[node name="atmosphere" type="AudioStreamPlayer" parent="." unique_id=60992295]
+stream = ExtResource("7_3h8nv")
+volume_db = -0.207
+pitch_scale = 2.27
+
+[node name="youstayed" type="RichTextLabel" parent="." unique_id=798277052]
+offset_top = 30.0
+offset_right = 400.0
+offset_bottom = 70.0
+theme_override_fonts/normal_font = ExtResource("8_cn02l")
+theme_override_font_sizes/normal_font_size = 9
+text = "you stayed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="up" type="Node2D" parent="." unique_id=665411472]
+
+[node name="Play" parent="up" unique_id=224649160 instance=ExtResource("9_3h8nv")]
+
+[node name="block" type="TextureRect" parent="up" unique_id=1584278872]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -35.0
+offset_top = -39.0
+offset_right = 482.0
+offset_bottom = 318.0
+texture = ExtResource("10_ufopv")
+
+[connection signal="mouse_entered" from="VBoxContainer/float" to="VBoxContainer" method="mouse"]
+[connection signal="pressed" from="VBoxContainer/float" to="." method="float"]
+[connection signal="mouse_entered" from="VBoxContainer/stay" to="VBoxContainer" method="mouse"]
+[connection signal="pressed" from="VBoxContainer/stay" to="." method="stay"]
+[connection signal="mouse_entered" from="VBoxContainer/dad" to="VBoxContainer" method="mouse"]
+[connection signal="pressed" from="VBoxContainer/dad" to="." method="dad"]

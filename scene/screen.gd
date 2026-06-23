@@ -46,8 +46,16 @@ func _process(delta: float) -> void:
 	
 	finish_progress = progress.value >= 100
 
-
 func _ready() -> void:
+	match Global.level:
+		1:
+			level_1()
+		2:
+			level_2()
+		3:
+			level_3()
+
+func level_1():
 	await _pickup
 	await game_1()
 	
@@ -62,6 +70,47 @@ func _ready() -> void:
 	await textbox.talk("Just leave")
 	
 	phone.button_pressed = false
+	await wait(1.5)
+	get_tree().change_scene_to_file("res://scene/world_view.tscn")
+
+func level_2():
+	await _pickup
+	await game_2()
+	
+	await dial.finished
+	await wait(1.0)
+	await textbox.talk("..")
+	await textbox.talk("Mom thinks you're selfish for causing all this trouble.")
+	await textbox.talk("Haven't even seen Dad.")
+	await textbox.talk("I don't want to say she's right, but you are acting pretty stupid.")
+	await textbox.talk("I think you read too much of The Little Prince.")
+	await textbox.talk("You're not talking. Kinda expected it though, from what I heard from your school friend.")
+	await textbox.talk("Well. Call me when you're finished.")
+	await textbox.talk("Don't do anything stupid.")
+	
+	phone.button_pressed = false
+	await wait(1.5)
+	get_tree().change_scene_to_file("res://scene/world_view.tscn")
+	
+func level_3():
+	await _pickup
+	await game_3()
+	
+	await dial.finished
+	await wait(1.0)
+	await textbox.talk("Hi.")
+	await textbox.talk("It's Dad.")
+	await textbox.talk("...Sometimes you're on your own planet.")
+	await textbox.talk("It's just so hard to talk to you.")
+	await textbox.talk("But I'm going to forgive you for doing this, and it's okay if you don't say anything.")
+	await textbox.talk("I just want you to come back to Earth, live out the rest of your life.")
+	await textbox.talk("At least as long as I'm still on it.")
+	await textbox.talk("Don't float away. Come back.")
+	
+	phone.button_pressed = false
+	await wait(3.0)
+	get_tree().change_scene_to_file("res://scene/should_i.tscn")
+	
 	
 func game_1():
 	interference.play()
@@ -82,6 +131,48 @@ func game_1():
 		
 	print(lives)
 
+func game_2():
+	progress.max_value = 70
+	interference.play()
+	textbox.talking = true
+	await _turn()
+	await _turn()
+	await _turn()
+	await _turn()
+	
+	if take_life:
+		lives -= 1
+		take_life = false
+		await game_1()
+	else:
+		interference.stop()
+		await wait(1.0)
+		dial.play()
+		
+	print(lives)
+
+func game_3():
+	progress.max_value = 40
+	interference.play()
+	textbox.talking = true
+	await _turn()
+	await _turn()
+	await _turn()
+	await _turn()
+	
+	if take_life:
+		lives -= 1
+		take_life = false
+		await game_1()
+	else:
+		interference.stop()
+		await wait(1.0)
+		dial.play()
+		
+	print(lives)
+
+
+
 func _turn():
 	
 	answered = false
@@ -101,9 +192,6 @@ func _turn():
 	_hide.emit()
 	animation.stop()
 	
-	
-
-
 func _show(the_shape):
 	print("showing ", the_shape)
 
